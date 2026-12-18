@@ -255,8 +255,8 @@ input[type=range]::-moz-range-thumb{width:52px;height:52px;border-radius:50%;bor
   <div class="g">
     <div><div class="slot" data-img="zero"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" fill="#fffdfa"/><path d="M28 22l20 12-20 12z" fill="#2d2640"/></svg><span>Обложка: кадр с Настей из эфира</span></div>
       <h3>Нулевой эфир Курса для ума</h3><a class="btn" data-link="zero">Посмотреть нулевой эфир</a></div>
-    <div><div class="slot" id="yt" data-img="youtube" style="--bg:linear-gradient(160deg,#e6dff0,#efe8df)"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" fill="#fffdfa"/><path d="M28 22l20 12-20 12z" fill="#2d2640"/></svg><span>Здесь встанет плеер YouTube</span></div>
-      <h3>Зачем нужен Курс для ума</h3><p class="note">Видео откроется прямо на странице.</p></div>
+    <div><div class="slot" id="yt" data-img="youtube" style="--bg:linear-gradient(160deg,#e6dff0,#efe8df)"><svg viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" fill="#fffdfa"/><path d="M28 22l20 12-20 12z" fill="#2d2640"/></svg><span>Обложка видео</span></div>
+      <h3>Зачем нужен Курс для ума</h3><a class="btn" href="https://youtu.be/w4PSdy2MxSo" target="_blank" rel="noopener">Смотреть на YouTube</a></div>
   </div>
 </div></section>
 <section class="price sec"><div class="w">
@@ -528,7 +528,7 @@ const player=u=>{let m;if(m=u.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|liv
  if(m=u.match(/(?:vk\.com|vk\.ru|vkvideo\.ru)\/.*?video(-?\d+)_(\d+)/))return`https://vkvideo.ru/video_ext.php?oid=${m[1]}&id=${m[2]}&hd=2&autoplay=1`;return u};
 const cover=(el,tag,label)=>{const n=document.createElement(tag);n.className='slot play';n.innerHTML=el.innerHTML;n.style.cssText=el.style.cssText;n.setAttribute('aria-label',label);el.replaceWith(n);return n};
 {const z=cover($('[data-img=zero]'),'a','Посмотреть нулевой эфир в Telegram');z.dataset.link='zero'}
-if(VIDEO){const y=cover($('#yt'),'button','Смотреть видео «Зачем нужен Курс для ума»');y.querySelector('span')?.remove();y.onclick=()=>{const f=document.createElement('iframe');f.src=player(VIDEO);f.title='Зачем нужен Курс для ума';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';y.replaceWith(f);f.focus()}}
+if(VIDEO&&/youtu/.test(VIDEO)){const y=cover($('#yt'),'a','Смотреть видео «Зачем нужен Курс для ума» на YouTube');y.querySelector('span')?.remove();y.href=VIDEO;y.target='_blank';y.rel='noopener'} else if(VIDEO){const y=cover($('#yt'),'button','Смотреть видео «Зачем нужен Курс для ума»');y.querySelector('span')?.remove();y.onclick=()=>{const f=document.createElement('iframe');f.src=player(VIDEO);f.title='Зачем нужен Курс для ума';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';y.replaceWith(f);f.focus()}}
 
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)};
 $$('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link];a.href=u||'#';if(u){a.target='_blank';a.rel='noopener'}else a.onclick=e=>{e.preventDefault();toast(a.dataset.link==='reviews'?'Макет: сюда встанет ссылка на группу с отзывами':'Макет: сюда встанет ссылка на группу предзаписи')}});
